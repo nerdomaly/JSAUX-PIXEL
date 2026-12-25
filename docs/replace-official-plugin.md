@@ -13,7 +13,9 @@ daemon/Studio for hardware I/O.
 
 1. Install the official product first (companion + plugin) from the
    [Steam Machine faceplate app installation guide](https://jsaux.com/pages/steam-machine-faceplate-app-installation-guide).
-2. Confirm Decky shows **JSAUX PIXEL** and the panel works.
+2. Confirm Decky shows **JSAUX PIXEL** and the panel works, then back up the official
+   plugin. Keep the backup outside `~/homebrew/plugins/` so Decky does not load it too:
+   `sudo cp -a ~/homebrew/plugins/Jsaux-Matrix-Display ~/jsaux-official-backup`
 3. From this repository’s `packaging/installer-template/`, run
    **Install Decky Plugin (opensource).desktop** (or `./install-matrixlink.sh`).
    It copies this tip’s `decky-plugin/` contents into
@@ -24,10 +26,15 @@ daemon/Studio for hardware I/O.
 
 ## Roll back
 
-Use **Remove Decky Plugin (opensource).desktop**, then reinstall the official
-plugin from the closed release if you want the stock plugin tree back. The
-closed companion binaries are not removed by the opensource remove helper unless
-you previously installed them via a closed package (see that package’s uninstall).
+Use **Remove Decky Plugin (opensource).desktop** (or uninstall the plugin in Decky).
+Either way only the plugin folder is removed: the closed companion, its settings and
+its assets are kept. To get the stock plugin back, restore your backup and restart
+Decky Loader, or reinstall the official release:
+
+```bash
+sudo cp -a ~/jsaux-official-backup ~/homebrew/plugins/Jsaux-Matrix-Display
+sudo systemctl restart plugin_loader
+```
 
 ## Notes
 

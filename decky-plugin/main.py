@@ -5,7 +5,6 @@ import logging
 import os
 import random
 import re
-import shutil
 import sys
 import threading
 import time
@@ -1614,60 +1613,10 @@ class Plugin:
         decky.logger.info("JSAUX PIXEL plugin stopped")
 
     async def _uninstall(self):
-        self._remove_companion_desktop_install()
+        # Decky deletes the plugin folder. The companion is a separate install; leave it alone.
+        self._chronograph_watchdog_generation += 1
+        self._stop_legacy_monitor_loops()
         decky.logger.info("JSAUX PIXEL plugin uninstalled")
-
-    def _remove_companion_desktop_install(self):
-        home = Path.home()
-        service = home / ".config/systemd/user/jsaux-matrix-hub.service"
-        support = home / ".local/bin/jsaux-release-support.py"
-        if support.is_file():
-            subprocess.run([sys.executable, str(support), "stop-desktop", "--home", str(home)], check=True)
-        systemctl_env = os.environ.copy()
-        systemctl_env.update(
-            {
-                "HOME": str(home),
-                "XDG_RUNTIME_DIR": f"/run/user/{os.getuid()}",
-                "DBUS_SESSION_BUS_ADDRESS": f"unix:path=/run/user/{os.getuid()}/bus",
-            }
-        )
-        subprocess.run(
-            ["systemctl", "--user", "disable", "--now", "jsaux-matrix-hub.service"],
-            check=False,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            env=systemctl_env,
-        )
-        if support.is_file():
-            subprocess.run([sys.executable, str(support), "cleanup", "--home", str(home)], check=True)
-        runtime = home / ".local/lib/jsaux-matrixlink"
-        if runtime.parent.resolve().is_relative_to(home.resolve()):
-            if runtime.is_symlink(): runtime.unlink()
-            elif runtime.exists(): shutil.rmtree(runtime)
-        for path in (
-            home / ".local/bin/jsaux-matrix-studio-v12",
-            support,
-            home / ".local/bin/jsaux-matrix-studio",
-            home / ".local/bin/jsaux-matrix-daemon",
-            home / ".local/bin/jsaux-matrixlink-uninstall",
-            home / ".local/share/applications/jsaux-matrixlink.desktop",
-            home / ".local/share/applications/jsaux-matrixlink-uninstall.desktop",
-            home / "Desktop/JSAUX PIXEL.desktop",
-            home / "Desktop/JSAUX MatrixLink.desktop",
-            home / ".local/share/icons/hicolor/scalable/apps/jsaux-matrixlink.svg",
-            service,
-        ):
-            try:
-                path.unlink(missing_ok=True)
-            except OSError as exc:
-                decky.logger.info(f"Companion desktop cleanup skipped for {path}: {exc}")
-        subprocess.run(
-            ["systemctl", "--user", "daemon-reload"],
-            check=False,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            env=systemctl_env,
-        )
 
     async def _migration(self):
         decky.logger.info("JSAUX PIXEL plugin migration")
