@@ -1,0 +1,14 @@
+# User service on the Steam Machine, installed by tools/send_face.py setup.
+[Unit]
+Description=Runs script faces for the LED matrix panel
+After=jsaux-matrix-hub.service
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=/usr/bin/python3 -u %h/.local/share/jsaux-remote-faces/face_runner.py run
+Restart=always
+RestartSec=5
+RuntimeDirectory=jsaux-remote-faces
+
+[Install]
+WantedBy=default.target

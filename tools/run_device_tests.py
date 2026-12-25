@@ -16,6 +16,8 @@ def main() -> int:
         [sys.executable, str(ROOT / "tests" / "test_usb_transport.py")],
         [sys.executable, str(ROOT / "tests" / "test_matrix_api.py")],
         [sys.executable, str(ROOT / "tests" / "test_plugin_main.py")],
+        [sys.executable, str(ROOT / "tests" / "test_face_runner.py")],
+        [sys.executable, str(ROOT / "tests" / "test_send_face.py")],
         ["node", str(ROOT / "tests" / "plugin_ui_test.js")],
     ]
     for cmd in checks:
