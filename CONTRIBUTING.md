@@ -37,6 +37,7 @@ python3 tools/run_device_tests.py
 #   tests/test_usb_dy_frame.py
 #   tests/test_usb_transport.py
 #   tests/test_matrix_api.py
+#   tests/test_plugin_main.py
 #   tests/plugin_ui_test.js
 ```
 
