@@ -603,7 +603,8 @@ class Plugin:
                 result = await self.set_power(data[0] != 0)
                 return self._daemon_serial_result(result, "power", normalized)
             if command == 0x02 and len(data) >= 1:
-                brightness = max(0, min(100, int(data[0])))
+                # On-wire brightness is 0–255; the companion API uses 0–100.
+                brightness = round(data[0] * 100 / 255)
                 result = await self.set_brightness(brightness)
                 return self._daemon_serial_result(result, "brightness", normalized)
             if command == 0x21 and len(data) >= 1:
