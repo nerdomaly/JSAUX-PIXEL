@@ -34,7 +34,8 @@ for required_file in \
   "$PLUGIN_SOURCE_DIR/dist/index.js" \
   "$PLUGIN_SOURCE_DIR/backend/__init__.py" \
   "$PLUGIN_SOURCE_DIR/backend/client.py" \
-  "$PLUGIN_SOURCE_DIR/backend/matrix_api.py"; do
+  "$PLUGIN_SOURCE_DIR/backend/matrix_api.py" \
+  "$ROOT_DIR/protocols/usb/dy_frame.py"; do
   if [[ ! -f "$required_file" ]]; then
     echo "required file missing: $required_file" >&2
     exit 1
@@ -60,6 +61,12 @@ tar -cf - \
   --exclude='*.pyc' \
   --exclude='data' \
   . | tar -xf - -C "$PLUGIN_DEST"
+# backend/usb_frames.py imports the shared codec; main.py puts the plugin root on sys.path.
+tar -cf - -C "$ROOT_DIR" \
+  --exclude='README.md' \
+  --exclude='__pycache__' \
+  --exclude='*.pyc' \
+  protocols | tar -xf - -C "$PLUGIN_DEST"
 
 echo
 echo "Installed Decky plugin sources to: $PLUGIN_DEST"
