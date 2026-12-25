@@ -263,8 +263,9 @@ def _ai_agent_status(force: bool = False) -> dict:
 class Plugin:
     def __init__(self) -> None:
         daemon_url = os.environ.get("JSAUX_DAEMON_URL", "http://127.0.0.1:39052")
+        refresh_url = os.environ.get("JSAUX_REFRESH_URL", "http://127.0.0.1:39054")
         self.client = DaemonHttpClient(daemon_url)
-        self.refresh_client = DaemonHttpClient("http://127.0.0.1:39054")
+        self.refresh_client = DaemonHttpClient(refresh_url)
         self.matrix = MatrixDisplayAPI()
         self._serial_lock = threading.Lock()
         self._dashboard_generation = 0
