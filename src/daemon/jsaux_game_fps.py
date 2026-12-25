@@ -148,7 +148,7 @@ def main() -> None:
         while running and Path("/proc", str(args.parent)).exists():
             result = {"gaming": False, "state": "idle", "csvPath": "", "appId": "", "pids": []}
             try:
-                base = os.environ.get("JSAUX_DAEMON_URL", "").strip() or "http://127.0.0.1"
+                base = os.environ.get("JSAUX_DAEMON_URL", "").strip() or "http://127.0.0.1:39052"
                 with urllib.request.urlopen(base.rstrip("/") + "/v1/device", timeout=1) as response:
                     device = json.load(response)
                 context = device.get("steamContext", {})
