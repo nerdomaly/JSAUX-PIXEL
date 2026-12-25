@@ -62,8 +62,9 @@ To switch faces, or to delete one, use the custom image list in the panel. The s
 - The picture must be a 64x54 PNG or GIF.
 - Write it to another file in the same folder, then rename it with `os.replace`, so that a half-written picture is never read.
 - Write a new picture whenever something changes. At most two a second are shown.
+- The panel shows only four brightness steps each of red, green and blue: 0, 85, 170 and 255. Other values are rounded, so dark colours can turn black.
 
-[`examples/faces/moving_bar/main.py`](../examples/faces/moving_bar/main.py) is a complete example.
+[`examples/faces/moving_bar/main.py`](../examples/faces/moving_bar/main.py) is a complete example. [`examples/faces/game_icon/main.py`](../examples/faces/game_icon/main.py) shows the icon of the running Steam game, and mixes the steps to get the shades in between.
 
 What else to know:
 
